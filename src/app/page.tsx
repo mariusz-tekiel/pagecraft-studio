@@ -1,65 +1,148 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Zap, Globe, Pencil, Star } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 
-export default function Home() {
+const HOW_IT_WORKS = [
+  {
+    step: "1",
+    icon: Pencil,
+    title: "Fill in the form",
+    description:
+      "Enter your business details, services, customer reviews, and choose your style.",
+  },
+  {
+    step: "2",
+    icon: Zap,
+    title: "Generate instantly",
+    description:
+      "PageCraft builds a professional landing page from your data in seconds.",
+  },
+  {
+    step: "3",
+    icon: Globe,
+    title: "Share your page",
+    description:
+      "Get a public link to your new landing page and start attracting customers.",
+  },
+];
+
+const INDUSTRIES = [
+  { name: "Plumber", emoji: "🔧", slug: "plumber-example" },
+  { name: "Dentist", emoji: "🦷", slug: "dentist-example" },
+  { name: "Beauty Salon", emoji: "💅", slug: "beauty-salon-example" },
+  { name: "Personal Trainer", emoji: "💪", slug: "trainer-example" },
+  { name: "Renovation", emoji: "🏠", slug: "renovation-example" },
+  { name: "Photographer", emoji: "📸", slug: "photographer-example" },
+  { name: "Restaurant", emoji: "🍽️", slug: "restaurant-example" },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex flex-col min-h-screen">
+      <Navbar />
+
+      {/* Hero */}
+      <section className="flex-1 flex flex-col items-center justify-center text-center px-4 py-20 bg-gradient-to-b from-slate-50 to-white">
+        <div className="max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 bg-primary/10 text-primary rounded-full px-4 py-1.5 text-sm font-medium mb-6">
+            <Star className="h-3.5 w-3.5" />
+            No coding required
+          </div>
+          <h1 className="text-5xl font-bold tracking-tight text-gray-900 sm:text-6xl mb-6">
+            Beautiful landing pages for{" "}
+            <span className="text-primary">small businesses</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+            Fill in a simple form, choose your style, and publish your page
+            instantly. Perfect for local businesses on Fiverr and beyond.
           </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href="/projects/new"
+              className={cn(buttonVariants({ size: "lg" }))}
+            >
+              Create your first page <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+            <Link
+              href="/dashboard"
+              className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
+            >
+              View demo projects
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* How it works */}
+      <section className="py-20 px-4 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-4">How it works</h2>
+          <p className="text-center text-muted-foreground mb-12">
+            Three simple steps to your professional landing page
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {HOW_IT_WORKS.map(({ step, icon: Icon, title, description }) => (
+              <div key={step} className="flex flex-col items-center text-center">
+                <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
+                  <Icon className="h-6 w-6 text-primary" />
+                </div>
+                <div className="text-sm font-semibold text-primary mb-1">
+                  Step {step}
+                </div>
+                <h3 className="font-bold text-lg mb-2">{title}</h3>
+                <p className="text-muted-foreground text-sm">{description}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* Industries */}
+      <section className="py-20 px-4 bg-slate-50">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-4">
+            Works for any industry
+          </h2>
+          <p className="text-center text-muted-foreground mb-12">
+            Pre-built demo projects you can explore right now
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+            {INDUSTRIES.map(({ name, emoji, slug }) => (
+              <Link
+                key={slug}
+                href={`/site/${slug}`}
+                className="flex flex-col items-center gap-2 p-4 bg-white rounded-xl border hover:border-primary hover:shadow-sm transition-all text-center"
+              >
+                <span className="text-3xl">{emoji}</span>
+                <span className="text-xs font-medium text-gray-700">{name}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-20 px-4 bg-primary text-primary-foreground">
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 className="text-3xl font-bold mb-4">
+            Ready to build your landing page?
+          </h2>
+          <p className="text-primary-foreground/80 mb-8">
+            It takes less than 5 minutes. No design skills needed.
+          </p>
+          <Link
+            href="/projects/new"
+            className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}
+          >
+            Get started for free <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   );
 }
